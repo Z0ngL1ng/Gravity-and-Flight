@@ -455,11 +455,6 @@ html:lang(zh-CN) .hero-philosophy {
   letter-spacing: -0.01em;
   max-width: 760px;
 }
-.aero-copy > .caption {
-  margin-top: 17px;
-  font-size: 11px;
-  color: #505e63;
-}
 
 :lang(zh-CN) .aero-copy > p:first-child {
   font-size: 18px;
@@ -1529,10 +1524,6 @@ details[open] > summary > span:last-child {
   .aero-copy > p:first-child {
     font-size: 16px;
     line-height: 1.8;
-  }
-  .aero-copy > .caption {
-    font-size: 11px;
-    margin-top: 14px;
   }
 
   :lang(zh-CN) .aero-copy > p:first-child {
@@ -2915,8 +2906,7 @@ details[open] > summary > span:last-child {
   .aero-weight {
     font-size: 13px;
   }
-  .aero-sketch figcaption,
-  .aero-copy > .caption {
+  .aero-sketch figcaption {
     font-size: 13px;
   }
   .forces-grid dl > div {
@@ -3066,9 +3056,4 @@ details[open] > summary > span:last-child {
   a {
     text-decoration: none;
   }
-}
-
-/* Compact experimental tables use the existing results disclosure. */
-.experiment-updates table {
-  min-width: 600px;
 }

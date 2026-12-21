@@ -22,26 +22,28 @@
 
 ## Overview
 
-Gravity and Flight (G&F) teaches **Qwen3.5-4B** to connect detailed observations to task-specific judgments, then refine those judgments when the evidence changes.
+Gravity and Flight (G&F) trains **Qwen3.5-4B** to use local visual evidence when answering questions about remote sensing images. In the harbor below, which waterfront is better suited for staging vehicles? Rows of vehicles, open pavement, and the proximity of berths all matter.
 
-[Filling Before Advancing (FBA)](https://github.com/Z0ngL1ng/filling-before-advancing) develops capabilities for remote-sensing scenario specialization. Its second stage, **Bridging-Conv**, learns shared priors across target and related scenes. G&F takes that idea into finer contextual changes **within one scene domain**: which judgments should change, stay consistent, or become less specific as local evidence varies?
+Our earlier work, [Filling Before Advancing (FBA)](https://github.com/Z0ngL1ng/filling-before-advancing), explored how models transfer knowledge across related scenes. G&F focuses on changes within a single domain. When the evidence changes, should the model revise its judgment, keep it, or give a less specific answer?
 
 ![G&F motivation: connect recognized objects and local evidence to a vehicle-staging judgment.](web/assets/papers/gf-motivation.webp)
 
-*Illustrative harbor case; both waterfronts are in one input image.*
+*The two waterfronts appear in a single input image.*
 
 ## Method
 
 ![G&F's two-stage method: Evidence-of-Thought supervised fine-tuning followed by Relational Transfer Policy Optimization.](web/assets/papers/gf-method.webp)
 
-1. **EoT-SFT** initializes a description → analysis → answer process with 1,008 harbor demonstrations covering 888 images.
-2. **RTPO** refines this process using 500 Anchor–Bridging pairs under shared tasks. Responses are generated independently for each image, then randomly matched one-to-one for verification.
+1. **EoT-SFT** uses 1,008 demonstrations across 888 harbor images to teach the model to describe the scene, analyze the evidence, and answer the question.
+2. **RTPO** uses 500 Anchor–Bridging image pairs. The model answers the same question independently for each image, then learns from feedback on the paired responses.
 
-The name draws on gravity and aerodynamic lift. **Gravity** anchors visual claims to the image; **Flight** checks evidence use and justified adaptation across paired responses. **Task Check** evaluates final-answer correctness. [Verification details](docs/RESEARCH.md#complementary-verification)
+**Gravity** checks observations against the image. **Flight** checks how the model uses those observations and adapts its reasoning across the pair. **Task Check** scores each final answer. [How the checks work](docs/RESEARCH.md#complementary-verification)
 
 > **Inference uses one image and one question.**
 
-## Reported results
+## Experimental Results
+
+G&F improves on the base model across all six harbor evaluation sets, gaining **9.76 points** overall.
 
 | Checkpoint | Overall | Δ vs. Base |
 | --- | ---: | ---: |
@@ -49,14 +51,14 @@ The name draws on gravity and aerodynamic lift. **Gravity** anchors visual claim
 | EoT-SFT | 64.56 | +5.20 |
 | **G&F** | **69.12** | **+9.76** |
 
-Overall is the unweighted mean of six harbor evaluation-set scores. Each retains its own scoring protocol; this is a study-specific aggregate, not pooled accuracy or a full-benchmark leaderboard.
+**Overall** is the equal-weight mean of six scores on a 0–100 scale. We use HarborEval, OpenEval, and the single-image harbor subsets of VRSBench, RSVQA, OmniEarth, and VLRS-Bench. Each set uses its own scoring protocol. [Full comparison](docs/RESEARCH.md#harbor-evaluation)
 
 ## Resources
 
 | Resource | Entry |
 | --- | --- |
 | **Paper** | [Gravity and Flight: Learning to Navigate Fine-Grained Remote Sensing Scenes](https://arxiv.org/abs/2611.16408) |
-| **Research notes** | [Method, reported experiments & study scope](docs/RESEARCH.md) |
+| **Research notes** | [Method and experiments](docs/RESEARCH.md) |
 | **Dataset samples** | [Stage 1](https://huggingface.co/datasets/zongling/Gravity_and_Flight-2K/tree/main/stage1) · [Stage 2](https://huggingface.co/datasets/zongling/Gravity_and_Flight-2K/tree/main/stage2) · 3 demonstrations + 3 image pairs |
 | **Release status** | [Follow artifact releases](RELEASE_STATUS.md) |
 | **Documentation** | [Website source](web/) · [Local preview](docs/WEBSITE.md#view-the-website) · [Paper figures](docs/FIGURES.md) · [License scope](LICENSE_SCOPE.md) |

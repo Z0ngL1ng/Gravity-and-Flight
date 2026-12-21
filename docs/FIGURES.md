@@ -1,50 +1,38 @@
 # Paper figures
 
-Six author-provided figures are published as original PDFs and WebP display versions: two FBA figures retained from earlier uploads, and four G&F figures from the latest supplied set. The project READMEs use only the four G&F paper figures. The full G&F paper is available on [arXiv](https://arxiv.org/abs/2611.16408). Availability and reuse scope are recorded in [release status](../RELEASE_STATUS.md) and [license scope](../LICENSE_SCOPE.md).
+The tables below link to the original PDFs and WebP versions of two FBA figures and four [Gravity & Flight](https://arxiv.org/abs/2611.16408) figures. Both READMEs feature the G&F motivation and method figures. The project website also shows the corresponding FBA figures.
+
+See [release status](../RELEASE_STATUS.md) and [license scope](../LICENSE_SCOPE.md) for availability and reuse terms.
 
 ## Source mapping and display files
 
-Attachment filenames are local to each supplied set. In particular, the earlier FBA `fig1.pdf` and the latest G&F `fig1.pdf` depict different work.
-
-| Figure | Supplied set and filename | Original PDF | Full WebP (px) | Preview WebP (px) |
+| Figure | Source file | Original PDF | Full WebP (px) | Preview WebP (px) |
 | --- | --- | --- | --- | --- |
-| FBA motivation | Earlier FBA upload · `fig1.pdf` | [PDF](../web/assets/papers/fba-motivation.pdf) | [2800 × 1107](../web/assets/papers/fba-motivation.webp) | [1400 × 554](../web/assets/papers/fba-motivation-1400.webp) |
-| FBA method | Earlier FBA upload · `fig3.pdf` | [PDF](../web/assets/papers/fba-method.pdf) | [2800 × 1205](../web/assets/papers/fba-method.webp) | [1400 × 603](../web/assets/papers/fba-method-1400.webp) |
-| G&F motivation | Latest G&F set · `fig1.pdf` | [PDF](../web/assets/papers/gf-motivation.pdf) | [2800 × 953](../web/assets/papers/gf-motivation.webp) | [1400 × 477](../web/assets/papers/gf-motivation-1400.webp) |
-| G&F method | Latest G&F set · `fig2.pdf` | [PDF](../web/assets/papers/gf-method.pdf) | [2800 × 1392](../web/assets/papers/gf-method.webp) | [1400 × 696](../web/assets/papers/gf-method-1400.webp) |
-| G&F qualitative cases | Latest G&F set · `fig3.pdf` | [PDF](../web/assets/papers/gf-qualitative-cases.pdf) | [2800 × 1361](../web/assets/papers/gf-qualitative-cases.webp) | [1400 × 681](../web/assets/papers/gf-qualitative-cases-1400.webp) |
-| G&F token analysis | Latest G&F set · `fig4.pdf` | [PDF](../web/assets/papers/gf-token-analysis.pdf) | [2800 × 1659](../web/assets/papers/gf-token-analysis.webp) | [1400 × 830](../web/assets/papers/gf-token-analysis-1400.webp) |
+| FBA motivation | FBA · `fig1.pdf` | [PDF](../web/assets/papers/fba-motivation.pdf) | [2800 × 1107](../web/assets/papers/fba-motivation.webp) | [1400 × 554](../web/assets/papers/fba-motivation-1400.webp) |
+| FBA method | FBA · `fig3.pdf` | [PDF](../web/assets/papers/fba-method.pdf) | [2800 × 1205](../web/assets/papers/fba-method.webp) | [1400 × 603](../web/assets/papers/fba-method-1400.webp) |
+| G&F motivation | G&F · `fig1.pdf` | [PDF](../web/assets/papers/gf-motivation.pdf) | [2800 × 953](../web/assets/papers/gf-motivation.webp) | [1400 × 477](../web/assets/papers/gf-motivation-1400.webp) |
+| G&F method | G&F · `fig2.pdf` | [PDF](../web/assets/papers/gf-method.pdf) | [2800 × 1392](../web/assets/papers/gf-method.webp) | [1400 × 696](../web/assets/papers/gf-method-1400.webp) |
+| G&F qualitative cases | G&F · `fig3.pdf` | [PDF](../web/assets/papers/gf-qualitative-cases.pdf) | [2800 × 1361](../web/assets/papers/gf-qualitative-cases.webp) | [1400 × 681](../web/assets/papers/gf-qualitative-cases-1400.webp) |
+| G&F token analysis | G&F · `fig4.pdf` | [PDF](../web/assets/papers/gf-token-analysis.pdf) | [2800 × 1659](../web/assets/papers/gf-token-analysis.webp) | [1400 × 830](../web/assets/papers/gf-token-analysis-1400.webp) |
 
-The four current G&F source PDFs are byte-identical to the corresponding figures in the manuscript snapshot dated **2026-10-30**, revision **`b51cf1882030d8008983c71ef829d0221b0690ce`**: motivation, method, qualitative comparison, and token-level analysis. The new G&F motivation and method files are the current editions used by both the website and READMEs.
+The four G&F PDFs match the manuscript revision `b51cf1882030d8008983c71ef829d0221b0690ce` dated **2026-10-30**.
 
-Each WebP renders the complete original page on white, with no cropping, relabeling, or content changes. The full version is 2800 pixels wide and the preview is 1400 pixels wide. WebP exports use quality 92–93; the corrected soft-mask exports use quality 93 at both sizes. These are display derivatives of the supplied PDFs, not reconstructions or newly generated research outputs. The PDFs are image-based; an enlarged rendering improves inspection but cannot recover detail absent from the source.
+Each WebP displays the full PDF page on white at 1400 or 2800 pixels wide. For pages with a soft mask, compositing the image and mask on white at the original resolution before resizing prevents gray edges along transparent margins. WebP quality is 92–93, with 93 for both sizes of masked images.
 
-For source pages with an image soft mask, composite the embedded RGB pixels and their mask onto white at the original pixel resolution **before resizing**. Then preserve the full PDF page geometry when producing the display sizes. This prevents invisible black pixels in transparent margins from leaking into a gray edge during resampling; no artwork is cropped, and the source PDFs remain unchanged.
+## Reading the figures
 
-The website's figure viewer loads the 2800-pixel version and permits scrolling at 1:1. Without JavaScript or dialog support, clicking a linked preview opens the full WebP directly; the original PDFs remain available from this document and the repository overview. The website itself omits PDF actions. Embedded figure labels retain their original language when the surrounding page switches between English and Chinese.
-
-## Caption boundaries
-
-| Figure | What the caption may establish |
+| Figure | What it shows |
 | --- | --- |
-| **FBA motivation** | The earlier work's framing: alignment, modality, and task capabilities needed for remote-sensing scenario specialization, illustrated with a harbor report. This is an FBA figure. |
-| **FBA method** | FBA's three-stage design. Stage 2 learns shared priors from target and related bridging scenes, providing the intellectual starting point for G&F's within-scene contextual-transfer question. Its model and teacher labels belong to FBA; G&F starts from Qwen3.5-4B and follows its own two-stage design. |
-| **G&F motivation** | A vehicle-staging example connecting local observations to the task. Both waterfronts are in one input image. Its qualitative labels do not establish a quantitative evaluation or gains across every pictured model provider. |
-| **G&F method** | EoT-SFT → RTPO: independent responses for Anchor and Bridging images, random one-to-one response matching, complementary verification, an additive pair reward, and a shared advantage. Deployment remains single-image. |
-| **G&F qualitative cases** | Two held-out harbor examples using the same image–question inputs for Base and G&F. Case 1 connects parking bays, driving aisles, and quay access to organized parking and landside circulation. Case 2 distinguishes a vessel alongside an open quay from one inside an enclosed dock. These examples do not provide an aggregate accuracy estimate. |
-| **G&F token analysis** | Six sampled response pairs, with evidence (E) and inference (I) annotations on a common absolute content-token axis. This is a descriptive twelve-response analysis, not a benchmark-wide efficiency or accuracy measurement. |
+| **FBA motivation** | A harbor report illustrates the alignment, modality, and task capabilities needed for scene specialization. |
+| **FBA method** | In the second of three stages, Bridging-Conv learns shared priors across target and related scenes. |
+| **G&F motivation** | Two waterfronts in a single image illustrate how local evidence informs a vehicle-staging decision. |
+| **G&F method** | G&F adapts Qwen3.5-4B through EoT-SFT and RTPO. Training pairs responses to two images under a shared question. Inference uses one image and one question. See the [method notes](RESEARCH.md#method). |
+| **G&F qualitative cases** | Base and G&F answer the same question on each of two held-out harbor images. The first case examines parking and quay access. The second distinguishes an open quay from an enclosed dock. |
+| **G&F token analysis** | Six cases pair a Base response (peach) with a G&F response (blue). Dark marks identify annotated evidence (E) and inference (I) phrases. |
 
-Keep the G&F method's schematic verifier flow distinct from its input permissions. Gravity checks visual claims against images and Evidence Cards. Flight evaluates descriptions and analyses with the public task and permitted comparison metadata; it does not receive images, Evidence Cards, answer contracts, reference judgments, or final-answer text. The Boundary Card icon does not mean the entire card is passed to Flight. Task Check uses the side-specific answer contract. Gravity does not gate Flight, and frozen-reference KL is outside the reward. See the [method notes](RESEARCH.md#method) for the precise definitions.
-
-In the token figure, peach tracks represent Base and blue tracks represent G&F. Dark marks indicate membership in annotated evidence or inference phrases, not attention weights. Each track ends at that response's final content token. Format-only tokens are excluded; ordinary punctuation and final-answer content remain. **NA in Base case 5 means no analytical tokens**, rather than a zero inference-density score.
-
-The plotted **content lengths** have means of **350.83 tokens for Base and 156.33 for G&F**. The separately reported **full-response lengths**, including format tokens, are **355.50 and 179.50**; their reduction is **49.51%**. That percentage is not computed from the lengths of the plotted content tracks. Preserve this distinction when placing the figure beside response statistics. Definitions and scope appear in the [response analysis](RESEARCH.md#response-analysis).
-
-FBA's scene-transfer lineage does not imply initialization from an FBA checkpoint or that G&F empirically supersedes FBA across domains. Publishing these figures does not change the reported research snapshot or the scope of its results.
+In the token plot, each track ends at the final content token. **NA** in Base case 5 means the response contains no analytical tokens. The [response analysis](RESEARCH.md#response-analysis) uses full responses, including formatting tokens, to measure response length.
 
 ## Original PDF checksums
-
-SHA-256 hashes identify the supplied source PDFs. Renaming a source to its public filename does not change its bytes.
 
 | Public PDF | SHA-256 |
 | --- | --- |
@@ -57,6 +45,6 @@ SHA-256 hashes identify the supplied source PDFs. Renaming a source to its publi
 
 ## 中文说明
 
-当前共公开六份作者提供的原始插图 PDF：保留此前的两幅 FBA 图，并使用最新四幅 G&F 图。最新附件 `fig1` 至 `fig4` 依次为 G&F 动机、方法、两个定性案例和六案例 token 分析，均与上述论文快照对应图文件字节一致。两个项目 README 仅使用这四幅 G&F 论文图。
+上表收录两幅 FBA 插图和四幅 [G&F 论文](https://arxiv.org/abs/2611.16408)插图的原始 PDF、WebP 版本及 PDF 校验值。中英文 README 均展示 G&F 的动机图和方法图，项目网站还展示 FBA 的对应插图。
 
-WebP 仅做完整页面渲染与尺寸适配，未裁切、改写标签或改变图意。G&F 动机图中的两处岸线位于同一张输入图像中；定性案例和六案例分析应保留各自适用范围。token 图展示排除格式 token 后的内容长度（均值 **350.83 → 156.33**），与包含格式 token 的完整回答长度（**355.50 → 179.50**，缩短 **49.51%**）口径不同。FBA 三阶段方法与 G&F 两阶段方法分别说明；原始插图 PDF 见上表，完整论文见 [arXiv](https://arxiv.org/abs/2611.16408)。
+G&F 动机图中的两处岸线来自同一张图像。两组定性案例分别展示停车区与码头通行关系、开放式码头与封闭船坞的区别。token 分析图对比六个案例中基座模型与 G&F 的回答，图中轨道只计内容 token，完整回答长度则包含格式 token。

@@ -92,46 +92,30 @@
 
   function renderAblations() {
     if (!research) return;
-    const labels = {
-      "without-flight": ["Without Flight", "移除 Flight"],
-      "without-gravity": ["Without Gravity", "移除 Gravity"],
-      "single-image": ["Single-image RL", "单图 RL"],
-      "paired-no-f2": ["Paired RL w/o F2", "成对 RL 无 F2"],
-      "shuffled-f2": ["Shuffled F2", "打乱 F2 反馈"],
-      "joint-input": ["Joint-input RL", "联合输入 RL"],
-      gf: ["Full G&F", "完整 G&F"],
-    };
-    const rows = [
-      "without-flight",
-      "without-gravity",
-      "single-image",
-      "paired-no-f2",
-      "shuffled-f2",
-      "joint-input",
-      "gf",
-    ].map((id) => {
-      const data = research.ablations.find((item) => item.id === id);
+    const full = research.models.find((model) => model.id === "gf");
+    const rows = [...research.ablations, full].map(({ id, overall }) => {
       const row = element("div", `mini-row${id === "gf" ? " ours" : ""}`);
       const track = element("div");
       const bar = element("i");
-      bar.style.width = `${data.overall}%`;
+      bar.style.width = `${overall}%`;
       track.setAttribute("aria-hidden", "true");
       track.append(bar);
       row.append(
-        element("span", "", labels[id][language === "zh" ? 1 : 0]),
+        element("span", "", translate("ablation." + id)),
         track,
-        element("strong", "", data.overall.toFixed(2)),
+        element("strong", "", overall.toFixed(2)),
         element(
           "span",
           "ablation-delta",
           id === "gf"
             ? translate("ablation.reference")
-            : `−${(research.highlights.overall - data.overall).toFixed(2)}`,
+            : `−${(full.overall - overall).toFixed(2)}`,
         ),
       );
       return row;
     });
     $("#ablation-bars").replaceChildren(...rows);
+    $(".ablation-heading").hidden = false;
   }
 
   function applyLanguage(next) {

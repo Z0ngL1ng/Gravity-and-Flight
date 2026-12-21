@@ -22,26 +22,28 @@
 
 ## 概览
 
-Gravity and Flight（G&F）让 **Qwen3.5-4B** 将细致观察连接到具体任务下的判断，并在证据变化时相应调整判断。
+Gravity and Flight（G&F）训练 **Qwen3.5-4B** 根据遥感图像中的局部证据回答问题。以下图为例，哪一侧岸线更适合车辆集结？判断时需要结合车辆排列、可用硬化场地以及泊位的位置。
 
-[Filling Before Advancing（FBA）](https://github.com/Z0ngL1ng/filling-before-advancing) 建立遥感场景专精所需的能力，其第二阶段 **Bridging-Conv** 从目标场景与相关场景中学习共享先验。G&F 将这一思路推进到**同一场景领域内部**的细粒度上下文变化：当局部证据改变，哪些判断应随之改变，哪些应保持一致，哪些应降低具体程度？
+我们在前作 [Filling Before Advancing（FBA）](https://github.com/Z0ngL1ng/filling-before-advancing) 中探索了相关场景间的知识迁移。G&F 进一步关注同类场景中的细微变化。当局部证据发生变化时，模型应该调整结论、保持原判断，还是给出更保守的回答？
 
 ![G&F 动机：将物体识别与局部证据连接到车辆集结任务的判断。](web/assets/papers/gf-motivation.webp)
 
-*港口场景示例；两处岸线位于同一张输入图像中。*
+*图中两处岸线位于同一张输入图像中。*
 
 ## 方法
 
 ![G&F 两阶段方法：Evidence-of-Thought 监督微调与 Relational Transfer Policy Optimization。](web/assets/papers/gf-method.webp)
 
-1. **EoT-SFT** 通过覆盖 888 张港口图像的 1,008 条示范，初始化“描述 → 分析 → 回答”的过程。
-2. **RTPO** 使用共同任务下的 500 对 Anchor–Bridging 图像细化这一过程。每张图像独立生成回答，再随机一对一匹配，进行成对验证。
+1. **EoT-SFT** 使用覆盖 888 张港口图像的 1,008 条示范，让模型学会描述场景、分析证据并回答问题。
+2. **RTPO** 使用 500 对 Anchor–Bridging 图像。模型针对同一问题分别看图作答，再根据对两份回答的联合评价优化策略。
 
-命名灵感来自重力与气动升力。**Gravity** 让视觉陈述立足图像；**Flight** 检查证据使用及两侧判断的调整是否有据；**Task Check** 检查最终答案正确性。[验证定义](docs/RESEARCH.md#complementary-verification)
+**Gravity** 检查观察是否符合图像。**Flight** 检查模型如何使用观察到的证据，以及两次回答之间的推理变化是否合理。**Task Check** 评估最终答案的正确性。[查看评分方法](docs/RESEARCH.md#complementary-verification)
 
 > **推理时只需一张图像与一个问题。**
 
-## 已报告结果
+## 实验结果
+
+G&F 在六个港口评测集上的得分均高于基座模型，综合得分提升 **9.76 分**。
 
 | 模型阶段 | Overall | 相较 Base 提升 |
 | --- | ---: | ---: |
@@ -49,19 +51,19 @@ Gravity and Flight（G&F）让 **Qwen3.5-4B** 将细致观察连接到具体任�
 | EoT-SFT | 64.56 | +5.20 |
 | **G&F** | **69.12** | **+9.76** |
 
-Overall 是六个港口评测集得分的等权均值。各集保留自身评分协议，因此这是本研究的汇总指标，不是合并准确率或完整基准排行榜。
+**Overall** 为六项得分（0–100 分）的等权平均值。评测涵盖 HarborEval、OpenEval 以及 VRSBench、RSVQA、OmniEarth 和 VLRS-Bench 的单图港口子集，各项沿用原有评分规则。[查看完整对比](docs/RESEARCH.md#harbor-evaluation)
 
 ## 资源
 
 | 资源 | 入口 |
 | --- | --- |
 | **论文** | [Gravity and Flight: Learning to Navigate Fine-Grained Remote Sensing Scenes](https://arxiv.org/abs/2611.16408) |
-| **研究说明** | [方法、已报告实验与适用范围](docs/RESEARCH.md) |
+| **研究说明** | [方法与实验结果](docs/RESEARCH.md) |
 | **数据集样例** | [Stage 1](https://huggingface.co/datasets/zongling/Gravity_and_Flight-2K/tree/main/stage1) · [Stage 2](https://huggingface.co/datasets/zongling/Gravity_and_Flight-2K/tree/main/stage2) · 3 条示范 + 3 个图像对 |
 | **发布状态** | [查看资源开放进展](RELEASE_STATUS.md) |
 | **仓库文档** | [网站源码](web/) · [本地预览](docs/WEBSITE.md#view-the-website) · [论文插图](docs/FIGURES.md) · [授权范围](LICENSE_SCOPE.md) |
 
-**模型权重与完整数据集计划在论文中稿后逐步开放。** 训练与评测代码尚未公开。
+**模型权重与完整数据集计划在论文录用后逐步开放。** 训练与评测代码尚未公开。
 
 <details>
 <summary><strong>前作引用与资源 · Filling Before Advancing</strong></summary>

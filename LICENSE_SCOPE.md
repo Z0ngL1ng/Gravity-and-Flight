@@ -19,7 +19,7 @@ The website's [abstract field study](web/assets/field-study.svg), [airfoil sketc
 
 ## Author-provided paper figures
 
-The six figures are published from the author's supplied attachments. [Figure provenance](docs/FIGURES.md) records all six source mappings, original PDF checksums, display derivatives, and interpretive boundaries. The four current G&F figures cover motivation, method, qualitative cases, and token-level response analysis; the two FBA figures document the preceding work's motivation and method.
+The six figures are published from the author's supplied attachments. [Figure provenance](docs/FIGURES.md) records all six source mappings, original PDF checksums, display derivatives, and figure descriptions. The four current G&F figures cover motivation, method, qualitative cases, and token-level response analysis; the two FBA figures document the preceding work's motivation and method.
 
 This publication does not add a separate reuse license for the figures or their embedded material; the font licenses above do not apply to them. The figure PDFs are included here; the full paper is available on [arXiv](https://arxiv.org/abs/2611.16408).
 

@@ -17,10 +17,10 @@
     />
     <meta content="website" property="og:type" />
     <link href="favicon.svg" rel="icon" type="image/svg+xml" />
-    <link href="styles.css?v=abf7cdc8716a" rel="stylesheet" />
-    <script defer="" src="research-data.js?v=7959934d274e"></script>
-    <script defer="" src="i18n.js?v=7f986be5255c"></script>
-    <script defer="" src="main.js?v=7ac1ae2f74e0"></script>
+    <link href="styles.css?v=e6928db5d3bf" rel="stylesheet" />
+    <script defer="" src="research-data.js?v=fb024d892ec2"></script>
+    <script defer="" src="i18n.js?v=fa6c964b6d76"></script>
+    <script defer="" src="main.js?v=7ee972793954"></script>
     <link
       as="font"
       crossorigin=""
@@ -652,8 +652,7 @@
             </article>
           </div>
           <p class="caption" data-i18n="example.note">
-            Illustrative reading of the repository images. These descriptions
-            are not model outputs or benchmark results.
+            A worked example of how to interpret the two harbor images.
           </p>
         </div>
       </section>
@@ -686,19 +685,14 @@
                 ><span class="aero-weight" data-i18n="aero.weight">Weight</span>
               </div>
               <figcaption data-i18n="aero.sketch" id="aero-sketch-caption">
-                A conceptual inspiration for the two verification views.
+                Lift and weight in flight.
               </figcaption>
             </figure>
             <div class="aero-copy">
               <p data-i18n="aero.body">
-                The design draws inspiration from the interplay of gravity and
-                aerodynamic lift. Gravity anchors visual claims to the image;
-                Flight evaluates how reasoning develops from those observations
-                and adapts across task-matched contexts.
-              </p>
-              <p class="caption" data-i18n="aero.note">
-                The sketch expresses the naming metaphor. Its arrows do not
-                encode reward weights.
+                The interplay of weight and lift inspired our design. Gravity ties
+                each observation to the image. Flight checks how the model reasons
+                from those observations as the scene changes.
               </p>
             </div>
           </div>
@@ -727,9 +721,8 @@
                   </dt>
                   <dd>
                     <span data-i18n="forces.g2Body"
-                      >Checks the initial description for salient subjects,
-                      attributes, and relations. Later analysis cannot fill a
-                      missing observation.</span
+                      >Checks whether the initial description covers the key
+                      objects, attributes, and relationships.</span
                     >
                   </dd>
                 </div>
@@ -769,9 +762,8 @@
           <div class="verification-note">
             <span aria-hidden="true">↳</span>
             <p data-i18n="forces.note">
-              Flight accepts described premises conditionally. It does not
-              inspect images or Evidence Cards. Gravity checks visual truth; a
-              separate Task Check assesses final answers.
+              Gravity checks the image, Flight evaluates the reasoning from the
+              text, and Task Check scores the final answer.
             </p>
           </div>
         </div>
@@ -791,8 +783,8 @@
             </h2>
           </div>
           <p class="section-lead" data-i18n="method.lead">
-            Read the framework from top to bottom: supervised initialization,
-            then relational policy optimization.
+            The model first learns to connect observations to an answer. It then
+            practices answering the same question about different images.
           </p>
         </div>
         <figure
@@ -833,9 +825,8 @@
           </a>
           <figcaption class="method-plate-caption">
             <p class="paper-caption" data-i18n="method.figureCaption">
-              First, learn to observe, reason, and answer. Then refine those
-              judgments across related contexts. Training uses image pairs;
-              inference needs only one image.
+              EoT-SFT uses 1,008 demonstrations. RTPO uses 500 image pairs. At
+              inference, the model needs one image and one question.
             </p>
             <div class="method-plate-actions">
               <a
@@ -866,14 +857,14 @@
               </div>
               <h2 id="results-title">
                 <span data-i18n="results.title"
-                  >The difference,<br /><em>measured.</em></span
+                  >Harbor<br /><em>results.</em></span
                 >
               </h2>
             </div>
             <p class="section-lead" data-i18n="results.lead">
-              Harbor specialization on six evaluation sets. Each benchmark keeps
-              its own scoring protocol; Overall is their unweighted mean on a
-              0–100 scale.
+              G&amp;F improves on Qwen3.5-4B across all six harbor evaluation
+              sets. Each set uses its own scoring protocol. Overall gives equal
+              weight to all six scores on a 0–100 scale.
             </p>
           </div>
           <div class="results-layout" data-reveal="">
@@ -952,9 +943,8 @@
               </div>
               <p class="caption" id="chart-note">
                 <span data-i18n="results.chartNote"
-                  >Overall: reported means from Tables 1–2. Per-benchmark views
-                  compare Base and G&amp;F Stage 1 breakdowns are not
-                  reported.</span
+                  >EoT-SFT adds 5.20 points over the base model. RTPO adds another
+                  4.56.</span
                 >
               </p>
             </div>
@@ -981,7 +971,7 @@
               <table>
                 <caption>
                   <span data-i18n="results.tableCaption"
-                    >Harbor evaluation · Table 1 · Higher is better</span
+                    >Harbor evaluation · Selected models · Higher is better</span
                   >
                 </caption>
                 <thead>
@@ -1040,34 +1030,41 @@
                 </tbody>
               </table>
             </div>
-            <p class="caption" data-i18n="results.limit">
-              G&amp;F improves over its backbone on every reported harbor set.
-              RSThinker retains the higher VRSBench score. These are harbor
-              subsets, not full-benchmark rankings.
+            <p class="caption" data-i18n="results.datasets">
+              We use HarborEval, OpenEval, and the single-image harbor subsets of
+              VRSBench, RSVQA, OmniEarth, and VLRS-Bench.
             </p>
+            <a
+              class="text-link"
+              href="https://github.com/Z0ngL1ng/Gravity-and-Flight/blob/main/docs/RESEARCH.md#harbor-evaluation"
+              rel="noopener noreferrer"
+              target="_blank"
+              ><span data-i18n="results.comparison"
+                >All models and evaluation settings</span
+              > ↗</a
+            >
           </details>
           <div class="secondary-results" data-reveal="">
             <article>
               <div class="eyebrow">
                 <span data-i18n="results.ablationLabel"
-                  >Ablations &amp; matched controls</span
+                  >Ablation study</span
                 >
               </div>
               <h3>
                 <span data-i18n="results.ablationTitle"
-                  >Both views contribute.</span
+                  >What does each check add?</span
                 >
               </h3>
               <p data-i18n="results.ablationBody">
-                Paired RL without F2 reaches 66.79, compared with 65.12 for
-                single-image RL. Full G&amp;F reaches 69.12; shuffling F2
-                feedback within each training unit gives 64.71.
+                All variants start from the same EoT-SFT checkpoint. Removing
+                Gravity costs 2.80 points overall. Removing Flight costs 4.01.
               </p>
-              <div class="ablation-heading">
+              <div class="ablation-heading" hidden="">
                 <span
                   ><span data-i18n="ablation.scale">Overall / 100</span></span
                 ><span
-                  ><span data-i18n="ablation.delta">Δ vs. full GF</span></span
+                  ><span data-i18n="ablation.delta">Δ vs. full G&amp;F</span></span
                 >
               </div>
               <div class="mini-bars" id="ablation-bars"></div>
@@ -1077,7 +1074,7 @@
                 rel="noopener noreferrer"
                 target="_blank"
                 ><span data-i18n="results.ablationSource"
-                  >Ablations · Study design &amp; controls</span
+                  >Full ablation results</span
                 >
                 ↗</a
               >
@@ -1085,18 +1082,18 @@
             <article>
               <div class="eyebrow">
                 <span data-i18n="results.urbanLabel"
-                  >A second scene domain</span
+                  >Urban scenes</span
                 >
               </div>
               <h3>
                 <span data-i18n="results.urbanTitle"
-                  >The framework travels.</span
+                  >From harbors to cities.</span
                 >
               </h3>
               <p data-i18n="results.urbanBody">
-                A separate urban model is trained through both stages using 160
-                demonstrations and 60 training pairs, retaining the harbor
-                rubric dimensions and reward weights.
+                We trained a separate urban model from Qwen3.5-4B with 160
+                demonstrations and 60 image pairs, keeping the same scoring
+                criteria and reward weights.
               </p>
               <div class="urban-gains">
                 <div><strong>+1.93</strong><span>EarthVQA Urban</span></div>
@@ -1104,215 +1101,11 @@
                 <div><strong>+4.67</strong><span>RSVQA HR</span></div>
               </div>
               <p class="caption" data-i18n="results.urbanNote">
-                Points over urban Stage 1 on fixed subsets; this is separate
-                urban specialization, not zero-shot transfer of the harbor
-                model.
+                Point gains over the urban EoT-SFT model on three fixed urban
+                subsets.
               </p>
             </article>
           </div>
-          <details
-            class="results-table-details experiment-updates"
-            id="experiment-updates"
-          >
-            <summary>
-              <span data-i18n="experiments.toggle"
-                >Training controls &amp; verifier reliability</span
-              ><span aria-hidden="true">＋</span>
-            </summary>
-            <div
-              aria-label="Training controls"
-              class="table-scroll"
-              data-i18n-aria="experiments.controls"
-              role="region"
-              tabindex="0"
-            >
-              <table>
-                <caption>
-                  <span data-i18n="experiments.controls"
-                    >Training controls</span
-                  >
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">
-                      <span data-i18n="experiments.setting">Setting</span>
-                    </th>
-                    <th scope="col">Overall</th>
-                    <th scope="col">
-                      <span data-i18n="experiments.cost"
-                        >Measured relative training time</span
-                      >
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.base">Base</span>
-                    </th>
-                    <td>59.36</td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.stage1">EoT-SFT</span>
-                    </th>
-                    <td>64.56</td>
-                    <td>1.00×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.without-both"
-                        >Without Gravity &amp; Flight</span
-                      >
-                    </th>
-                    <td>63.34</td>
-                    <td>8.15×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.without-flight"
-                        >Without Flight</span
-                      >
-                    </th>
-                    <td>65.11</td>
-                    <td>10.13×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.without-gravity"
-                        >Without Gravity</span
-                      >
-                    </th>
-                    <td>66.32</td>
-                    <td>15.83×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.single-image"
-                        >Single-image RL</span
-                      >
-                    </th>
-                    <td>65.12</td>
-                    <td>13.38×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.paired-no-f2"
-                        >Paired RL without F2</span
-                      >
-                    </th>
-                    <td>66.79</td>
-                    <td>13.57×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.shuffled-f2"
-                        >Shuffled F2 feedback</span
-                      >
-                    </th>
-                    <td>64.71</td>
-                    <td>17.20×</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      <span data-i18n="control.joint-input"
-                        >Joint-input RL</span
-                      >
-                    </th>
-                    <td>66.49</td>
-                    <td>16.86×</td>
-                  </tr>
-                  <tr class="ours">
-                    <th scope="row">
-                      <span data-i18n="control.gf">Full G&amp;F</span>
-                    </th>
-                    <td>69.12</td>
-                    <td>16.69×</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="caption" data-i18n="experiments.costNote">
-              End-to-end wall time includes Stage 1 and verifier waiting,
-              normalized to Stage 1 = 1.00× on the same two-GPU machine. One run
-              per setting; small time differences can reflect run-to-run
-              variation.
-            </p>
-            <p class="caption" data-i18n="experiments.alignment">
-              The shuffled control keeps the image pairs intact and permutes
-              computed F2 scores among the six candidate pairs within each
-              training unit. It tests feedback alignment.
-            </p>
-            <div
-              aria-label="Verifier reliability audit"
-              class="table-scroll"
-              data-i18n-aria="experiments.reliability"
-              role="region"
-              tabindex="0"
-            >
-              <table>
-                <caption>
-                  <span data-i18n="experiments.reliability"
-                    >Verifier reliability audit</span
-                  >
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">
-                      <span data-i18n="experiments.dimension">Dimension</span>
-                    </th>
-                    <th scope="col">
-                      <span data-i18n="experiments.items">Items</span>
-                    </th>
-                    <th scope="col">
-                      <span data-i18n="experiments.agreement"
-                        >Within one point of humans (%)</span
-                      >
-                    </th>
-                    <th scope="col">
-                      <span data-i18n="experiments.repeat"
-                        >Repeat-change rate (%)</span
-                      >
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">G1</th>
-                    <td>48</td>
-                    <td>91.67</td>
-                    <td>22.92</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">G2</th>
-                    <td>48</td>
-                    <td>100.00</td>
-                    <td>12.50</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">F1</th>
-                    <td>48</td>
-                    <td>89.58</td>
-                    <td>27.08</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">F2</th>
-                    <td>24</td>
-                    <td>83.33</td>
-                    <td>29.17</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="caption" data-i18n="experiments.auditNote">
-              24 sampled training units; two independent annotators with
-              adjudication. Agreement compares the first judge call with the
-              human reference. Repeat-change counts any score difference across
-              two identical calls. This small audit indicates reliability; it
-              does not validate the rubric itself.
-            </p>
-          </details>
         </div>
       </section>
       <section
@@ -1327,13 +1120,14 @@
             </div>
             <h2 id="token-title">
               <span data-i18n="token.title"
-                >Less text.<br /><em>More concentrated evidence.</em></span
+                >Shorter answers,<br /><em>more focus.</em></span
               >
             </h2>
           </div>
           <p class="section-lead" data-i18n="token.lead">
-            A token-level analysis of six randomly sampled image–question cases
-            compares Base and G&amp;F responses to the same inputs.
+            We randomly sampled six image–question pairs. For each, we compared
+            how much of each model’s answer was devoted to relevant evidence and
+            reasoning.
           </p>
         </div>
         <div class="token-comparison" data-reveal="">
@@ -1342,7 +1136,7 @@
               <span class="eyebrow">Base</span><span>Qwen3.5-4B</span>
             </div>
             <div class="density-value">22.35<span>%</span></div>
-            <p data-i18n="token.density">Mean task-related content density</p>
+            <p data-i18n="token.density">Mean share of task-related content</p>
             <div class="density-track"><span style="width: 22.35%"></span></div>
             <dl>
               <div>
@@ -1366,7 +1160,7 @@
               <span class="eyebrow">Gravity &amp; Flight</span>
             </div>
             <div class="density-value">39.91<span>%</span></div>
-            <p data-i18n="token.density">Mean task-related content density</p>
+            <p data-i18n="token.density">Mean share of task-related content</p>
             <div class="density-track"><span style="width: 39.91%"></span></div>
             <dl>
               <div>
@@ -1388,9 +1182,8 @@
         </div>
         <div class="token-caption">
           <p class="caption" data-i18n="token.note">
-            A descriptive analysis of six cases, not a benchmark-wide efficiency
-            or accuracy estimate. Density is the mean per-response task-related
-            content proportion; full-response length includes format tokens.
+            We average the share of relevant content across the six responses per
+            model. Response length includes formatting tokens.
           </p>
           <a
             class="text-link"
@@ -1398,7 +1191,7 @@
             rel="noopener noreferrer"
             target="_blank"
             ><span data-i18n="token.source"
-              >Response analysis · Scope &amp; statistics</span
+              >How we measured the responses</span
             >
             ↗</a
           >
@@ -1483,7 +1276,7 @@
           </div>
           <div class="resource-note">
             <p data-i18n="resources.access">
-              Model weights and the full dataset are planned for staged release
+              We plan to release the model weights and full dataset in stages
               after paper acceptance.
             </p>
             <button class="text-link" hidden="" id="copy-link" type="button">
